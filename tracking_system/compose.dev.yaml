@@ -1,0 +1,55 @@
+services:
+  robot:
+    build:
+      context: .
+      dockerfile: docker/robot/Dockerfile.dev
+    container_name: tracking_robot_dev
+    network_mode: host
+    ipc: host
+    privileged: true
+    stdin_open: true
+    tty: true
+    environment:
+      - ROS_DOMAIN_ID=0
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - .:/ros2_ws/src/tracking_system
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    devices:
+      - /dev/video0:/dev/video0
+    command: >
+      bash -c "
+      source /opt/ros/jazzy/setup.bash &&
+      cd /ros2_ws &&
+      colcon build &&
+      source install/setup.bash &&
+      ros2 launch tracking_system tracking_tf_launch.py
+      "
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/dashboard/Dockerfile.dev
+    container_name: tracking_dashboard_dev
+    network_mode: host
+    ipc: host
+    stdin_open: true
+    tty: true
+    environment:
+      - ROS_DOMAIN_ID=0
+      - RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+      - DISPLAY=${DISPLAY}
+    volumes:
+      - .:/ros2_ws/src/tracking_system
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    depends_on:
+      - robot
+    command: >
+      bash -c "
+      source /opt/ros/jazzy/setup.bash &&
+      cd /ros2_ws &&
+      colcon build &&
+      source install/setup.bash &&
+      ros2 run tracking_system dashboard_node
+      "

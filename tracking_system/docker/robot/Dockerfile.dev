@@ -1,0 +1,23 @@
+FROM osrf/ros:jazzy-desktop
+
+SHELL ["/bin/bash", "-c"]
+
+RUN apt-get update && apt-get install -y \
+    python3-pip \
+    python3-opencv \
+    python3-numpy \
+    v4l-utils \
+    net-tools \
+    iputils-ping \
+    ros-jazzy-cv-bridge \
+    ros-jazzy-tf2-ros \
+    ros-jazzy-tf-transformations \
+    ros-jazzy-geometry-msgs \
+    ros-jazzy-sensor-msgs \
+    ros-jazzy-std-msgs \
+    ros-jazzy-compressed-image-transport \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /ros2_ws
+
+CMD ["bash"]

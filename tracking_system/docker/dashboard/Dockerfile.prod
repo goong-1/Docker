@@ -1,0 +1,26 @@
+FROM ros:jazzy-ros-base
+
+SHELL ["/bin/bash", "-c"]
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3-pip \
+    python3-opencv \
+    python3-numpy \
+    ros-jazzy-cv-bridge \
+    ros-jazzy-sensor-msgs \
+    ros-jazzy-std-msgs \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --break-system-packages \
+    flask \
+    flask-socketio \
+    eventlet
+
+WORKDIR /ros2_ws
+
+COPY . /ros2_ws/src/tracking_system
+
+RUN source /opt/ros/jazzy/setup.bash && \
+    colcon build
+
+CMD ["bash", "-c", "source /opt/ros/jazzy/setup.bash && source /ros2_ws/install/setup.bash && ros2 run tracking_system dashboard_node"]

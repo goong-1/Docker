@@ -1,0 +1,11 @@
+[INFO] Summary for resource_monitor_20260513_135544.csv
+
+NODE                             AVG_CPU(%)  AVG_RSS(KB)  AVG_RSS(MB)
+----                             ----------  -----------  -----------
+follower_controller_node               1.00        70780         69.1
+robot_driver_node                      1.30        68096         66.5
+aruco_tf_node                         19.77       244812        239.1
+dashboard_node                         1.50       177804        173.6
+follow_target_tf_node                  0.00        70464         68.8
+
+TOTAL                                 23.57       631956        617.1
